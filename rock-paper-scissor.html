@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>rock-paper-scissors</title>
+    <style>
+      .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 300px;
+        width: 300px;
+        background-color: grey;
+        box-shadow: 10px 5px 5px black;
+      }
+     
+      body {
+        
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        
+      }
+      #result {
+        min-height: 80px;
+        color: white;
+        background-color: rgb(39, 47, 75);
+      }
+      .button {
+        border-radius: 3px;
+        border: none;
+        width: 60px;
+        height: 20px;
+        color: white;
+        background-color: rgb(39, 47, 75);
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+   <div class="buttons"> 
+    <button class="button" id="rock">Rock</button>
+    <button class="button" id="paper">Paper</button>
+    <button class="button" id="scissor">Scissor</button>
+  </div>
+    <pre id="result"></pre>
+    </div>
+    <script>
+      const rockBtn = document.getElementById("rock");
+      const paperBtn = document.getElementById("paper");
+      const scissorBtn = document.getElementById("scissor");
+      const result = document.getElementById("result");
+
+      let playerChoice;
+      let computerChoice;
+      let gameResult;
+
+      function playGame() {
+       const randomNumber = Math.floor(Math.random() * 3) + 1;
+
+          if (randomNumber === 1) {
+            computerChoice = "Rock";
+          }
+
+          if (randomNumber === 2) {
+            computerChoice = "Paper";
+          }
+
+          if (randomNumber === 3) {
+            computerChoice = "Scissor";
+          }
+          
+
+          if (playerChoice === computerChoice) {
+            gameResult = "Draw";
+          }
+          if (playerChoice === "Rock" && computerChoice === "Scissor") {
+            gameResult = "Player Wins";
+          }
+          if (playerChoice === "Paper" && computerChoice === "Rock") {
+            gameResult = "Player Wins";
+          }
+          if (playerChoice === "Scissor" && computerChoice === "Paper") {
+            gameResult = "Player Wins";
+          }
+          if (playerChoice === "Scissor" && computerChoice === "Rock") {
+            gameResult = "Computer Wins";
+          }
+          if (playerChoice === "Paper" && computerChoice === "Scissor") {
+            gameResult = "Computer Wins";
+          }
+          if (playerChoice === "Rock" && computerChoice === "Paper") {
+            gameResult = "Computer Wins";
+          }
+          if (playerChoice === computerChoice) {
+            gameResult = "Draw";
+          }
+
+  result.textContent = `
+  You: ${playerChoice}
+  computer: ${computerChoice}
+  ${gameResult}`;
+  
+        }
+
+      rockBtn.addEventListener("click", () => {
+        result.textContent = "You Choose Rock"
+        playerChoice = "Rock";
+        playGame();
+        
+      });
+
+      paperBtn.addEventListener("click", () => {
+        result.textContent = "You Choose Paper"
+        playerChoice = "Paper";
+        playGame();
+      });
+
+      scissorBtn.addEventListener("click", () => {
+        result.textContent = "You Choose Scissor"
+        playerChoice = "Scissor";
+        playGame();
+      });
+    </script>
+  </body>
+</html>
